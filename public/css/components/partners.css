@@ -1,39 +1,5 @@
-/* ── PARTNERS ────────────────────────────────────────────── */
-/* ═══════════════════════════════════════════════════════════
-   Used on: entertainment.html
-   ═══════════════════════════════════════════════════════════ */
-
-   .partners {
-    background: var(--white);
-    padding: 4rem 2rem;
-  }
-  
-  .partner-grid {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 3rem;
-  }
-  
-  .partner-logo {
-    height: 42px;
-    width: auto;
-    object-fit: contain;
-    filter: grayscale(100%);
-    opacity: 0.65;
-    transition: opacity 0.2s ease, filter 0.2s ease;
-  }
-  
-  .partner-logo:hover {
-    filter: grayscale(0%);
-    opacity: 1;
-  }
-  
-  @media (max-width: 600px) {
-    .partners { padding: 3rem 1.25rem; }
-    .partner-grid { gap: 2rem; }
-    .partner-logo { height: 32px; }
-  }
+/* Partners: a logo, or the partner's name when there is no logo. */
+.partners-block { border-top: 1px solid var(--black); padding-top: 32px; }
+.partner-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 24px; }
+.partner-logo { height: 42px; max-width: 100%; margin: auto; object-fit: contain; }
+.partner-name { display: flex; align-items: center; justify-content: center; min-height: 140px; padding: 16px; background: var(--light); text-align: center; font: 1.8rem var(--font-display); letter-spacing: 1px; }

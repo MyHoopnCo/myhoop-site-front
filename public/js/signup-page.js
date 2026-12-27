@@ -1,10 +1,6 @@
 /* ═══════════════════════════════════════════════════════════
    Handles the account-creation form on signup.html.
    Depends on: data/api.js (signup)
-
-   Named signup-page.js (not signup.js) to avoid clashing with
-   js/components/signup.js, which is the unrelated "Get In The
-   Mix" newsletter widget used elsewhere on the site.
    ═══════════════════════════════════════════════════════════ */
 
 import { signup } from "./data/api.js";

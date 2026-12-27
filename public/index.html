@@ -4,17 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Myhoop. Run it back</title>
-  
+
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/global.css" />
-  <link rel="stylesheet" href="css/components/navbar.css" />
-  <link rel="stylesheet" href="css/components/nav-auth.css" />
-  <link rel="stylesheet" href="css/components/hero.css" />
-  <link rel="stylesheet" href="css/components/footer.css" />
-  <link rel="stylesheet" href="css/components/cta.css" />
-  <link rel="stylesheet" href="css/pages/index.css" />
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components/navbar.css">
+  <link rel="stylesheet" href="css/components/nav-auth.css">
+  <link rel="stylesheet" href="css/components/hero.css">
+  <link rel="stylesheet" href="css/components/tournament-strip.css">
+  <link rel="stylesheet" href="css/components/registration.css">
+  <link rel="stylesheet" href="css/components/highlights.css">
+  <link rel="stylesheet" href="css/components/players.css">
+  <link rel="stylesheet" href="css/components/leaderboard.css">
+  <link rel="stylesheet" href="css/components/partners.css">
+  <link rel="stylesheet" href="css/components/cta.css">
+  <link rel="stylesheet" href="css/components/footer.css">
+  <link rel="stylesheet" href="css/pages/index.css">
 
   <link rel="icon" type="image/png" sizes="32x32" href="images/global/Logo_NoWords.png">
 </head>
@@ -28,126 +34,144 @@
     <img src="images/index/hero_img.jpg" alt="Hero Image" class="hero-img">
     <div class="hero-content">
       <img src="images/global/Logo_Words.png" alt="MyHoop Logo" class="hero-logo">
-      <h1>Exposure starts here</h1>
-      <p>The Northruns. Run it back.</p>
+      <h1>Basketball is bigger than the game.</h1>
+      <p>MyHoop connects everything around it. Let's run it back.</p>
     </div>
   </header>
 
-  <!-- DESCRIPTION -->
-  <section class="description">
-    <p>Built for hoopers.<br> In Edmonton.</p>
-  </section>
+  <main class="wrap">
+    <h2 class="statement">A community with 160+ people at its core: students, coaches and league organizers.</h2>
 
-  <!-- SECTION 2: MISSION STATEMENT -->
-  <section class="mission reveal">
-    <div class="mission-inner">
-      <span class="mission-label">Why we built this</span>
-      <h2 class="mission-quote">
-        "We built MyHoop because Alberta's basketball community deserved
-        <span>more than a group chat.</span>"
-      </h2>
-      <div class="mission-bar"></div>
-      <p class="mission-body">
-        From pickup runs to exposure opportunities, we're building the infrastructure
-        that hoopers in this province have always needed.
-        It starts with community. It ends with legacy.
-      </p>
-    </div>
-  </section>
+    <article class="feature">
+      <img class="feature-photo" src="images/about/about_us.JPG" alt="Behind the scenes" loading="lazy">
+      <div class="feature-text">
+        <span class="kicker">Behind the scenes</span>
+        <h2 class="title">Connecting the whole game</h2>
+        <p>MyHoop is a Canadian basketball ecosystem platform connecting the people, organizations and opportunities that shape the sport. Through media, technology and community initiatives, we work to make that ecosystem more visible, accessible and connected.</p>
+        <p>From athletes and coaches to leagues, organizers and other basketball professionals, everyone contributing to the game can be discovered, represented and connected.</p>
+        <a class="btn" href="about.html">About us</a>
+      </div>
+    </article>
 
-  <!-- SECTION 3: STATS BAR -->
-  <section class="stats reveal">
-    <div class="stats-grid">
-      <div class="stat-item">
-        <span class="stat-number">120+</span>
-        <span class="stat-label">Community<br>Members</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-number">2</span>
-        <span class="stat-label">Cities —<br>Edmonton & Calgary</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-number">1</span>
-        <span class="stat-label">Mission — build Alberta's<br>basketball home</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-number">↑</span>
-        <span class="stat-label">Growing<br>every week</span>
-      </div>
-    </div>
-  </section>
+    <section class="coming" id="calendar">
+      <div class="coming-head"><h2>Coming up</h2><a href="calendar.html">Open the full calendar</a></div>
+      <div class="strip-scroll" id="strip-scroll"></div>
+    </section>
 
-  <!-- SECTION 4: WHY MYHOOP -->
-  <section class="why reveal">
-    <div class="why-inner">
-      <div class="section-header">
-        <span class="section-label">What we offer</span>
-        <h2 class="section-title">Why MyHoop</h2>
+    <section class="latest">
+      <h2 class="title">Latest from the community</h2>
+      <div class="stories">
+        <article class="story">
+          <img class="story-photo r45" src="images/about/event1.JPG" alt="Community members" loading="lazy">
+          <span class="kicker">Community Spotlight</span>
+          <h3>The league that runs every week</h3>
+          <p>A short look at the people who keep it going.</p>
+        </article>
+        <article class="story">
+          <img class="story-photo r43" src="images/about/event3.JPG" alt="Past event" loading="lazy">
+          <span class="kicker">Event recap</span>
+          <h3>What happened at the last run</h3>
+          <p>Photos and moments. Video is added to the story when it exists.</p>
+        </article>
+        <article class="story">
+          <img class="story-photo r11" src="images/about/event6.jpg" alt="Players and coaches" loading="lazy">
+          <span class="kicker">People</span>
+          <h3>A coach developing the next group</h3>
+          <p>Their path, in their own words.</p>
+        </article>
       </div>
-      <div class="why-grid">
-        <div class="why-card">
-          <span class="why-number">01</span>
-          <i class="fa-solid fa-location-dot why-icon"></i>
-          <h3 class="why-card-title">Find Your Run</h3>
-          <p class="why-card-body">No more texting 10 people to get a game going. Find pickup runs, open gyms, and events near you... all in one place.</p>
-          <p>With a little bit of patience, our app is coming</p>
+    </section>
+
+    <div class="watch-top" id="watch">
+      <section id="highlights">
+        <h2 class="title">Watch</h2>
+        <div class="filter-bar" id="highlight-filters">
+          <button class="filter-btn active" data-type="all">All</button>
+          <button class="filter-btn" data-type="1v1">1v1</button>
+          <button class="filter-btn" data-type="3v3">3v3</button>
+          <button class="filter-btn" data-type="5v5">5v5</button>
         </div>
-        <div class="why-card">
-          <span class="why-number">02</span>
-          <i class="fa-solid fa-people-group why-icon"></i>
-          <h3 class="why-card-title">Build Your Network</h3>
-          <p class="why-card-body">Link with hoopers and organizations across Alberta. The connections we took years to build, now available to everyone.</p>
-        </div>
-        <div class="why-card">
-          <span class="why-number">03</span>
-          <i class="fa-solid fa-basketball why-icon"></i>
-          <h3 class="why-card-title">Get Your Shot</h3>
-          <p class="why-card-body">Whether you're chasing a spot on a team or just want to be seen, MyHoop aims to give every player in Alberta a platform to get recognized.</p>
-        </div>
-      </div>
+        <div class="highlight-grid" id="highlight-grid"></div>
+        <button class="load-more-btn" id="highlight-load-more" aria-label="Load more highlights">↓</button>
+      </section>
+      <section id="talent">
+        <h2 class="title">Who's Playing</h2>
+        <label class="hint" for="talent-search">Search by name, city or position</label>
+        <input class="talent-search" id="talent-search" type="search">
+        <div class="player-strip" id="player-strip"></div>
+        <div class="player-results" id="player-results"></div>
+        <div class="player-results-hint" id="player-results-hint"></div>
+      </section>
     </div>
-  </section>
 
-  <!-- SECTION 5: COMMUNITY PHOTOS -->
-  <section class="community reveal">
-    <div class="community-inner">
-      <div class="community-intro">
-        <h2 class="community-tagline">Real runs. Real players.<br><span>Real community.</span></h2>
-        <p class="community-sub">This is Alberta basketball.</p>
+    <section class="board" id="leaderboard">
+      <div class="board-head">
+        <h2 class="title">Leaderboard</h2>
+        <div class="leaderboard-tabs" id="leaderboard-tabs">
+          <button class="filter-btn" data-type="1v1">1v1</button>
+          <button class="filter-btn" data-type="3v3">3v3</button>
+          <button class="filter-btn active" data-type="5v5">5v5</button>
+        </div>
       </div>
+      <div class="leaderboard-list" id="leaderboard-list"></div>
+    </section>
+
+    <section id="profiles">
+      <h2 class="title">MyHoop Profiles</h2>
+      <div class="profiles">
+        <div class="profile"><div class="profile-photo"></div><h3>Coming soon</h3><p>Player</p></div>
+        <div class="profile"><div class="profile-photo"></div><h3>Coming soon</h3><p>Coach</p></div>
+        <div class="profile"><div class="profile-photo"></div><h3>Coming soon</h3><p>Organizer</p></div>
+        <div class="profile"><div class="profile-photo"></div><h3>Coming soon</h3><p>Player</p></div>
+      </div>
+    </section>
+
+    <section id="photos">
+      <h2 class="title">Our community</h2>
       <div class="photo-grid">
-        <div class="photo-slot">
-          <img src="images/index/home1.JPG" alt="Community run" data-photo-fallback>
-        </div>
-        <div class="photo-slot">
-          <img src="images/index/home2.jpg" alt="Community" data-photo-fallback>
-        </div>
-        <div class="photo-slot">
-          <img src="images/index/home3.JPG" alt="Community" data-photo-fallback>
-        </div>
-        <div class="photo-slot">
-          <img src="images/index/home4.JPG" alt="Community" data-photo-fallback>
-        </div>
-        <div class="photo-slot">
-          <img src="images/index/home5.jpg" alt="Community" data-photo-fallback>
-        </div>
+        <div class="photo-slot"><img src="images/index/home1.JPG" alt="Community run" loading="lazy" data-photo-fallback></div>
+        <div class="photo-slot"><img src="images/index/home2.jpg" alt="Community run" loading="lazy" data-photo-fallback></div>
+        <div class="photo-slot"><img src="images/index/home3.JPG" alt="Community run" loading="lazy" data-photo-fallback></div>
+        <div class="photo-slot"><img src="images/index/home4.JPG" alt="Community run" loading="lazy" data-photo-fallback></div>
+        <div class="photo-slot"><img src="images/index/home5.jpg" alt="Community run" loading="lazy" data-photo-fallback></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CTA -->
+    <section class="beta" id="app">
+      <h2 class="title">We are working on the beta</h2>
+      <p>An app to make it easier to find your next run and the people who play there.</p>
+      <a class="btn" href="#cta-container">Tell me when it opens</a>
+    </section>
+
+    <section class="partners-block" id="partners">
+      <h2 class="title">Partners</h2>
+      <div class="partner-grid" id="partner-grid"></div>
+    </section>
+  </main>
+
   <div id="cta-container"></div>
-
-  <!-- FOOTER -->
   <div id="footer-container"></div>
+
+  <div class="reg-overlay" id="reg-overlay"><div class="reg-box" id="reg-box"></div></div>
+  <div class="theater-overlay" id="theater-overlay">
+    <div class="theater-box">
+      <div class="theater-frame-wrap" id="theater-frame-wrap"></div>
+      <div class="theater-info"><h3 id="theater-title"></h3><button class="theater-close" id="theater-close">Close</button></div>
+    </div>
+  </div>
 
   <script src="js/components/footer.js"></script>
   <script src="js/components/navbar.js"></script>
-  <script type="module" src="js/components/nav-auth.js"></script>
   <script src="js/components/cta.js"></script>
   <script src="js/subscribe.js"></script>
+  <script type="module" src="js/components/nav-auth.js"></script>
+  <script type="module" src="js/components/registration.js"></script>
+  <script type="module" src="js/components/tournament-strip.js"></script>
+  <script type="module" src="js/components/highlights.js"></script>
+  <script type="module" src="js/components/players.js"></script>
+  <script type="module" src="js/components/leaderboard.js"></script>
+  <script type="module" src="js/components/partners.js"></script>
   <script type="module" src="js/components/reveal.js"></script>
   <script type="module" src="js/components/photo-fallback.js"></script>
-
 </body>
 </html>

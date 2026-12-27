@@ -1,66 +1,40 @@
-/* ── PLAYERS ─────────────────────────────────────────────── */
-/* ═══════════════════════════════════════════════════════════
-   Used on: entertainment.html
-   ═══════════════════════════════════════════════════════════ */
-
-   .talent {
-    background: var(--white);
-    padding: 4rem 0 4.5rem;
+  /* "Who's Playing": search field, player cards and search results. */
+  
+  .hint { 
+    font-size: 0.85rem; 
+    color: var(--gray); 
   }
 
-  .talent .section-head {
-    max-width: 1200px;
-    margin: 0 auto 1.5rem;
-    padding: 0 2rem;
-    text-align: left;
+  .talent-search { 
+    display: block;
+    width: 100%; 
+    margin: 8px 0 14px; 
+    padding: 12px 18px; 
+    border: 1px solid #666; 
+    border-radius: 999px; 
+    font: 0.95rem var(--font-body); 
   }
 
-  .talent-toolbar {
-    max-width: 1200px;
-    margin: 0 auto 2rem;
-    padding: 0 2rem;
-    display: flex;
-    justify-content: flex-start;
+  .talent-search:focus { 
+    outline: none; 
+    border-color: var(--orange); 
   }
-
-  .talent-search {
-    width: min(420px, 100%);
-    padding: 12px 18px;
-    border: 2px solid var(--black);
-    border-radius: 999px;
-    font-family: var(--font-body);
-    font-size: 0.95rem;
-    background: var(--chalk);
-  }
-
-  .talent-search:focus {
-    outline: none;
-    border-color: var(--orange);
-  }
-
+ 
   /* ── DEFAULT VIEW: horizontal scroll strip ──────────────────
      Shown when there's no active search. Keeps the section a
      fixed height no matter how many players are in the DB. */
   .player-strip {
     display: flex;
-    gap: 1.25rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 2rem 0.5rem;
-    scrollbar-width: none;
+    flex-wrap: wrap;
+    gap: 14px
   }
 
-  .player-strip::-webkit-scrollbar { display: none; }
-
   .player-card {
-    scroll-snap-align: start;
-    flex: 0 0 200px;
+    flex: 1 1 150px;
+    max-width: 200px;
     text-decoration: none;
     color: var(--black);
-    background: var(--chalk);
-    border-radius: 10px;
+    background: var(--light);
     overflow: hidden;
     display: block;
     transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -139,9 +113,6 @@
      Shown once the person types a search. Scrolls inside its own
      box instead of stretching (or infinitely growing) the page. */
   .player-results {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 2rem;
     max-height: 480px;
     overflow-y: auto;
     display: flex;
@@ -191,28 +162,14 @@
   }
 
   .player-results-hint {
-    max-width: 1200px;
-    margin: 0.75rem auto 0;
-    padding: 0 2rem;
+    margin-top: 0.75rem;
     font-family: var(--font-body);
     font-size: 0.8rem;
     color: var(--gray);
   }
 
   .player-empty {
-    text-align: center;
-    padding: 3rem 1rem;
+    padding: 16px 0;
     font-family: var(--font-body);
     color: var(--gray);
-  }
-
-  /* ── RESPONSIVE ──────────────────────────────────────────── */
-  @media (max-width: 600px) {
-    .talent { padding: 3rem 0 3.5rem; }
-    .talent .section-head,
-    .talent-toolbar,
-    .player-strip,
-    .player-results,
-    .player-results-hint { padding-left: 1.25rem; padding-right: 1.25rem; }
-    .player-card { flex-basis: 160px; }
   }

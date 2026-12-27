@@ -84,7 +84,8 @@
     background: var(--white);
     z-index: 200;
     padding: 2rem;
-    transition: left 0.35s ease;
+    transition: right 0.35s ease;
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
   }

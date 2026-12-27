@@ -1,3 +1,4 @@
+// Shared footer, injected into #footer-container on every page.
 const footerHTML = `
   <footer class="site-footer">
     <div class="footer-content">
@@ -10,10 +11,12 @@ const footerHTML = `
       <nav class="footer-nav">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
+        <a href="league.html">League</a>
         <a href="calendar.html">Calendar</a>
         <a href="contact.html">Contact</a>
       </nav>
 
+      <!-- Instagram -->
       <div class="footer-social">
         <span class="location">Edmonton, AB</span>
         <a href="https://www.instagram.com/myhoophq" target="_blank" aria-label="Instagram" rel="noopener">

@@ -11,8 +11,10 @@
    async function init() {
      const partners = await fetchPartners();
      grid.innerHTML = partners
-       .map((p) => `<img class="partner-logo" src="${esc(p.logo_url)}" alt="${esc(p.name)}" loading="lazy" />`)
-       .join("");
+     .map((p) => p.logo_url
+        ? `<img class="partner-logo" src="${esc(p.logo_url)}" alt="${esc(p.name)}" loading="lazy" />`
+        : `<div class="partner-name">${esc(p.name)}</div>`)
+      .join("");
    }
    
    init();

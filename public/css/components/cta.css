@@ -7,7 +7,7 @@
    ═══════════════════════════════════════════════════════════ */
 
    .cta {
-    background: var(--dark);
+    background: var(--burgundy);
     color: var(--white);
     text-align: center;
     padding: 5rem 2rem;
@@ -37,7 +37,7 @@
   .cta-form input {
     padding: 14px 18px;
     font-size: 1rem;
-    border-radius: 6px;
+    border-radius: 999px;
     border: none;
     min-width: 260px;
     font-family: var(--font-body);
@@ -51,9 +51,11 @@
     background: var(--orange);
     color: var(--white);
     border: none;
-    border-radius: 6px;
+    border-radius: 999px;
     cursor: pointer;
     transition: opacity 0.2s ease;
   }
   
   .cta-form button:hover { opacity: 0.9; }
+
+  .cta .sub-confirmation { margin-top: 1rem; color: var(--white) !important; }

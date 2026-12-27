@@ -42,7 +42,7 @@
      return `
        <div class="profile-not-found">
          <p>We couldn't find that player.</p>
-         <p><a href="entertainment.html">Back to The Hub</a></p>
+         <p><a href="index.html#talent">Back to players</a></p>
        </div>
      `;
    }
