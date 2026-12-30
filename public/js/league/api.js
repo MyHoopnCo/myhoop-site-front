@@ -35,15 +35,14 @@ const q = (params) => {
 
 /* ── Organisations et saisons ─────────────────────────────── */
 
-export async function fetchLeagues() {
+export async function fetchOrganizations() {
   const { organizations } = await get("/organizations");
-  // Le Hub est l'hôte : la section « ligues » ne liste que les partenaires
-  // qui ont au moins une saison publiée.
-  return organizations.filter((o) => o.kind === "partner" && o.public_competitions > 0);
+  return organizations;
 }
 
-export async function fetchSeasons(organizationSlug) {
-  const { competitions } = await get(`/competitions${q({ organization: organizationSlug })}`);
+// Every published season, all organizations, newest first.
+export async function fetchAllSeasons() {
+  const { competitions } = await get("/competitions");
   return competitions;
 }
 

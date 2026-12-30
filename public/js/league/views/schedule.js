@@ -52,7 +52,7 @@ function listFor(matches, view, shownDays) {
   `).join("");
 
   const more = remaining > 0
-    ? `<button class="lg-more" data-more>
+    ? `<button class="btn lg-more" data-more>
          Show more — ${esc(remaining)} more game day${remaining > 1 ? "s" : ""}
        </button>`
     : "";
@@ -64,8 +64,10 @@ export async function render(root, { season, phaseId }) {
   let view = "upcoming";
   let shownDays = DAYS_PER_STEP;
   let lastMatches = [];
+  let request = 0; // ignores answers from an older sub-tab
 
   async function draw() {
+    const current = ++request;
     const body = root.querySelector("[data-schedule-body]");
     body.innerHTML = loading("Loading games…");
 
@@ -78,6 +80,8 @@ export async function render(root, { season, phaseId }) {
         view === "upcoming" ? { matches: [] } : fetchMatches(season.slug, { status: "completed", phase: phaseId }),
       ]);
 
+      if (current !== request) return;
+
       const played = [...completed.matches].reverse();
 
       if (view === "upcoming") lastMatches = [...postponed.matches, ...scheduled.matches];
@@ -86,6 +90,7 @@ export async function render(root, { season, phaseId }) {
 
       body.innerHTML = listFor(lastMatches, view, shownDays);
     } catch (err) {
+      if (current !== request) return;
       body.innerHTML = failed(err);
     }
   }

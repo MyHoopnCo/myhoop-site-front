@@ -37,7 +37,7 @@ const has = (m, text, needle) => (String(text).includes(needle) ? ok(m) : bad(m,
 
   console.log('── Pages publiques de la ligue ──────────────────────────────');
 
-  await page.goto(`${SITE}/league.html`, { waitUntil: 'networkidle' });
+  await page.goto(`${SITE}/league.html?tab=standings`, { waitUntil: 'networkidle' });
   await page.waitForSelector('.lg-standings', { timeout: 10000 });
   const rows = await page.locator('.lg-standings tbody tr').count();
   check('le classement affiche les 16 équipes', rows, 16);

@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="css/global.css" />
   <link rel="stylesheet" href="css/components/navbar.css" />
   <link rel="stylesheet" href="css/components/nav-auth.css" />
+  <link rel="stylesheet" href="css/components/cta.css" />
   <link rel="stylesheet" href="css/components/footer.css" />
   <link rel="stylesheet" href="css/pages/league.css" />
 
@@ -23,13 +24,45 @@
   <div id="navbar-container"></div>
 
   <div class="league-page" id="league-page">
-    <!-- rempli par js/league/index.js -->
+    <!-- Fixed layout; js/league/index.js fills the lg-* blocks -->
+    <main class="lg-wrap">
+      <div class="lg-head">
+        <div>
+          <p class="lg-kicker">Partner leagues directory · Alberta</p>
+          <h1 class="title">Leagues &amp; Competition Hub</h1>
+        </div>
+        <div class="lg-chips" id="lg-types"></div>
+      </div>
+
+      <div class="lg-shell">
+        <aside class="lg-side" id="lg-side">
+          <div class="lg-bar"></div>
+          <div class="lg-bar lg-bar-card"></div>
+          <div class="lg-bar lg-bar-card"></div>
+        </aside>
+  
+        <section class="lg-content">
+          <header class="lg-banner" id="lg-banner">
+            <div class="lg-bar"></div>
+            <div class="lg-bar lg-bar-card"></div>
+          </header>
+          <nav class="lg-tabs" id="lg-tabs"></nav>
+          <div id="lg-view">
+            <div class="lg-bar lg-bar-card"></div>
+          </div>
+        </section>
+      </div>
+
+      <p class="lg-legend"><span class="lg-dot"></span> MyHoop has player data for this league or competition.</p>
+    </main>
   </div>
 
+  <div id="cta-container"></div>
   <div id="footer-container"></div>
 
   <script src="js/components/footer.js"></script>
   <script src="js/components/navbar.js"></script>
+  <script src="js/components/cta.js"></script>
   <script type="module" src="js/components/nav-auth.js"></script>
   <script type="module" src="js/league/index.js"></script>
 

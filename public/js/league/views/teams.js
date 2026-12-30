@@ -1,33 +1,33 @@
-import { fetchTeams } from "../api.js";
-import { esc, pct, teamBadge, loading, empty, failed } from "../ui.js";
+import { fetchTeams, fetchTeam } from "../api.js";
+import { esc, loading, empty, failed } from "../ui.js";
 
-/*
-  La grille des équipes, dans l'esprit de wnba.com/teams : une carte par
-  équipe, avec sa couleur, son bilan, et un lien vers sa fiche.
-*/
+// Teams and rosters: one card per team, the name opens the team page.
 
-function card(team) {
-  const record = team.gp !== null && team.gp !== undefined
-    ? `${esc(team.w)}–${esc(team.l)} <span class="lg-card-pct">${esc(pct(team.win_pct))}</span>`
-    : `<span class="lg-muted">No games yet</span>`;
-
-  const rank = team.rank
-    ? `<span class="lg-card-rank">#${esc(team.rank)}${team.group_name ? ` · ${esc(team.group_name)}` : ""}</span>`
-    : "";
+function playerLine(p) {
+  const name = esc(`${p.first_name || ""} ${p.last_name || ""}`.trim());
+  const link = p.slug ? `<a href="players.html?slug=${encodeURIComponent(p.slug)}">${name}</a>` : name;
+  // Position and height show up once the API returns them.
+  const details = [p.position, p.height_cm && `${p.height_cm} cm`].filter(Boolean).join(" · ");
 
   return `
-    <a class="lg-team-card" href="league.html?team=${encodeURIComponent(team.team_id)}"
-       style="--team-color:${esc(team.primary_color || "#111111")}">
-      <div class="lg-team-card-top">${teamBadge(team, "lg")}</div>
-      <div class="lg-team-card-body">
-        <h3 class="lg-team-card-name">${esc(team.name)}</h3>
-        <p class="lg-team-card-record">${record}</p>
-        ${rank}
-      </div>
-    </a>`;
+    <li>
+      <span><strong>${link}</strong> <span class="lg-muted">#${esc(p.jersey_number ?? "—")}</span></span>
+      <span class="lg-muted">${esc(details)}</span>
+    </li>`;
 }
 
-export async function render(root, { season }) {
+function card({ team, roster }) {
+  return `
+    <article class="lg-card lg-roster-card">
+      <header>
+        <h3><a class="lg-team-card" href="league.html?team=${encodeURIComponent(team.team_id)}">${esc(team.name)}</a></h3>
+        <span class="lg-muted">${roster.length} player${roster.length === 1 ? "" : "s"}</span>
+      </header>
+      <ul>${roster.map(playerLine).join("")}</ul>
+    </article>`;
+}
+
+export async function render(root, { season, meta }) {
   root.innerHTML = loading("Loading teams…");
 
   try {
@@ -38,9 +38,11 @@ export async function render(root, { season }) {
       return;
     }
 
-    root.innerHTML = `
-      <p class="lg-count">${esc(teams.length)} teams</p>
-      <div class="lg-team-grid">${teams.map(card).join("")}</div>`;
+    // One request per team (the API has no "all rosters" route).
+    const details = await Promise.all(teams.map((t) => fetchTeam(t.team_id)));
+
+    meta.textContent = `${teams.length} roster${teams.length > 1 ? "s" : ""}`;
+    root.innerHTML = `<div class="lg-roster-grid">${details.map(card).join("")}</div>`;
   } catch (err) {
     root.innerHTML = failed(err);
   }

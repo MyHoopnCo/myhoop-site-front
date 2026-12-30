@@ -28,7 +28,7 @@ function header(team, standing) {
 
   return `
     <header class="lg-team-head" style="--team-color:${esc(team.primary_color || "#111111")}">
-      <a class="lg-back" href="league.html?tab=teams">← All teams</a>
+      <a class="lg-back" href="league.html?season=${encodeURIComponent(team.competition_slug)}&tab=teams">← All teams</a>
       <div class="lg-team-head-main">
         ${teamBadge(team, "xl")}
         <div>
